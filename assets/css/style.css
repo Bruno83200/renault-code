@@ -1,0 +1,677 @@
+/* =========================================================
+   Code autoradio Renault — feuille de styles
+   Palette : noir profond + jaune Renault + bleu/violet
+   ========================================================= */
+
+:root{
+  --jaune:      #ffd100;
+  --jaune-fonce:#f0a500;
+  --bleu:       #292789;
+  --violet:     #5451d6;
+  --rouge:      #c00000;
+  --encre:      #1f2340;
+  --gris:       #545a7a;
+  --gris-clair: #8a8fae;
+  --bord:       #dcdfec;
+  --rayon:      18px;
+  --ombre:      0 24px 60px rgba(0,0,0,.55);
+}
+
+*{ box-sizing:border-box; }
+
+html{ -webkit-text-size-adjust:100%; }
+
+body{
+  margin:0;
+  min-height:100vh;
+  min-height:100dvh;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color:#fff;
+  background:#0b0c10;
+}
+
+/* ---------- Fond plein écran, dimensionné au navigateur ---------- */
+.bg,
+.bg-scrim{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+}
+
+.bg{
+  background-image:url("../img/fond_page.webp");
+  background-size:cover;        /* remplit toujours la fenêtre, sans déformation */
+  background-position:center center;
+  background-repeat:no-repeat;
+  background-color:#0b0c10;     /* couleur de repli pendant le chargement */
+}
+
+/* Voile sombre léger : garde la photo bien visible tout en
+   assurant la lisibilité du texte clair posé par-dessus. */
+.bg-scrim{
+  background:
+    radial-gradient(130% 100% at 50% 20%, rgba(0,0,0,0) 0%, rgba(0,0,0,.22) 55%, rgba(0,0,0,.52) 100%),
+    linear-gradient(180deg, rgba(0,0,0,.30) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,.45) 100%);
+}
+
+/* ---------- Mise en page ---------- */
+.page{
+  max-width:600px;
+  margin:0 auto;
+  padding:min(7vh,56px) 18px 160px;
+}
+
+/* ---------- Carte principale ---------- */
+.card{
+  border-radius:var(--rayon);
+  overflow:hidden;
+  box-shadow:var(--ombre);
+  background:#fff;
+  color:var(--encre);
+}
+
+.card-head{
+  background:linear-gradient(135deg,var(--bleu) 0%,var(--violet) 100%);
+  padding:26px 26px 30px;
+  color:#fff;
+  position:relative;
+}
+.card-head::after{      /* liseré jaune Renault */
+  content:"";
+  position:absolute;
+  left:0; right:0; bottom:0;
+  height:4px;
+  background:linear-gradient(90deg,var(--jaune),var(--jaune-fonce));
+}
+
+.eyebrow{
+  margin:0;
+  font-size:12px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  font-weight:700;
+  color:var(--jaune);
+}
+
+.card-head h1{
+  margin:10px 0 6px;
+  font-size:clamp(22px,5.4vw,28px);
+  line-height:1.2;
+  font-weight:800;
+}
+
+.sub{
+  margin:0;
+  font-size:14px;
+  opacity:.88;
+}
+
+.card-body{ padding:24px 26px 6px; }
+
+.lbl{
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  color:var(--gris);
+  margin-bottom:9px;
+}
+.lbl-hint{ font-weight:600; }
+
+#pc{
+  width:100%;
+  font-family:inherit;
+  font-size:clamp(26px,7vw,32px);
+  letter-spacing:.28em;
+  text-align:center;
+  text-transform:uppercase;
+  padding:14px 10px 14px 20px;   /* compense le letter-spacing pour un centrage optique */
+  border:2px solid var(--bord);
+  border-radius:12px;
+  outline:none;
+  font-weight:800;
+  color:var(--bleu);
+  background:#fbfbfe;
+  transition:border-color .15s, box-shadow .15s;
+}
+#pc::placeholder{ color:#c3c7dd; }
+#pc:focus{
+  border-color:var(--violet);
+  box-shadow:0 0 0 4px rgba(84,81,214,.16);
+}
+#pc.is-error{
+  border-color:#e8b4b4;
+  box-shadow:0 0 0 4px rgba(192,0,0,.10);
+}
+
+.msg{
+  margin:10px 0 0;
+  min-height:20px;
+  font-size:13px;
+  color:var(--gris-clair);
+  text-align:center;
+}
+.msg.err{ color:var(--rouge); font-weight:600; }
+.msg.ok { color:#1a7f37; font-weight:600; }
+
+/* ---------- Résultat ---------- */
+.result{
+  margin-top:18px;
+  background:#eef0ff;
+  border:2px solid #c9ccf2;
+  border-radius:14px;
+  padding:22px;
+  text-align:center;
+  animation:pop .22s ease-out;
+}
+@keyframes pop{
+  from{ opacity:0; transform:translateY(6px) scale(.985); }
+  to  { opacity:1; transform:none; }
+}
+.result-title{
+  margin:0;
+  font-size:12px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--gris);
+  font-weight:800;
+}
+.result-code{
+  margin:6px 0 2px;
+  font-size:clamp(42px,12vw,54px);
+  font-weight:900;
+  letter-spacing:.18em;
+  color:var(--rouge);
+  font-variant-numeric:tabular-nums;
+  text-indent:.18em;   /* recentre malgré le letter-spacing */
+}
+.result-prec{
+  margin:0;
+  font-size:13px;
+  color:var(--gris);
+}
+
+.btn-copy{
+  margin-top:14px;
+  border:0;
+  background:var(--bleu);
+  color:#fff;
+  font-family:inherit;
+  font-weight:700;
+  font-size:14px;
+  padding:11px 24px;
+  border-radius:10px;
+  cursor:pointer;
+  transition:background .15s, transform .08s;
+}
+.btn-copy:hover{ background:#211f70; }
+.btn-copy:active{ transform:translateY(1px); }
+.btn-copy.done{ background:#1a7f37; }
+
+/* ---------- FAQ ---------- */
+.faq{
+  margin-top:24px;
+  border-top:1px solid #eceef5;
+  padding-top:18px;
+  font-size:14px;
+  color:#3c4162;
+  line-height:1.6;
+}
+.faq details + details{ margin-top:8px; }
+.faq summary{
+  cursor:pointer;
+  font-weight:700;
+  color:var(--bleu);
+  padding:6px 0;
+  list-style:none;
+}
+.faq summary::-webkit-details-marker{ display:none; }
+.faq summary::before{
+  content:"▸";
+  display:inline-block;
+  margin-right:8px;
+  transition:transform .15s;
+}
+.faq details[open] summary::before{ transform:rotate(90deg); }
+.faq p{ margin:8px 0 8px 20px; }
+.faq .warn{
+  color:#8a5a00;
+  background:#fff8e1;
+  border-left:3px solid var(--jaune);
+  padding:8px 12px;
+  border-radius:0 8px 8px 0;
+  margin-left:20px;
+}
+
+.link-like{
+  border:0;
+  background:none;
+  padding:0;
+  font:inherit;
+  font-weight:700;
+  color:var(--violet);
+  cursor:pointer;
+  text-decoration:underline;
+}
+
+/* ---------- Pied de carte ---------- */
+.card-foot{
+  padding:16px 26px 20px;
+  background:#f7f8fc;
+  border-top:1px solid #eceef5;
+}
+.card-foot p{
+  margin:0;
+  font-size:11.5px;
+  color:var(--gris-clair);
+  text-align:center;
+  line-height:1.6;
+}
+
+/* Pastille semi-opaque : le texte reste lisible quelle que soit
+   la zone de la photo de fond qui se trouve derrière. */
+.legal{
+  display:block;
+  width:fit-content;
+  max-width:100%;
+  margin:18px auto 0;
+  padding:10px 18px;
+  border-radius:12px;
+  background:rgba(8,9,13,.55);
+  -webkit-backdrop-filter:blur(3px);
+  backdrop-filter:blur(3px);
+  font-size:11.5px;
+  line-height:1.7;
+  text-align:center;
+  color:rgba(255,255,255,.78);
+}
+.legal a{
+  color:var(--jaune);
+  text-decoration-thickness:1px;
+  text-underline-offset:2px;
+}
+.legal a:hover{ color:#fff; }
+
+/* =========================================================
+   Bouton rond « OUVREZ AIDE »
+   ========================================================= */
+.fab{
+  position:fixed;
+  right:clamp(14px,3vw,34px);
+  bottom:clamp(14px,3vw,34px);
+  z-index:60;
+  width:112px;
+  height:112px;
+  border:0;
+  padding:0;
+  border-radius:50%;
+  background:none;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+
+.fab-inner{
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:1px;
+  background:radial-gradient(circle at 32% 26%,#ffe566 0%,var(--jaune) 48%,var(--jaune-fonce) 100%);
+  color:#17181d;
+  box-shadow:
+    0 10px 28px rgba(0,0,0,.55),
+    0 0 0 4px rgba(255,209,0,.18),
+    inset 0 -3px 10px rgba(0,0,0,.18);
+  transition:transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .18s;
+}
+.fab-q{
+  font-size:22px;
+  font-weight:900;
+  line-height:1;
+}
+.fab-txt{
+  font-size:11.5px;
+  font-weight:900;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  line-height:1.2;
+  text-align:center;
+}
+
+/* anneau pulsant */
+.fab-ring{
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  border:2px solid rgba(255,209,0,.75);
+  animation:pulse 2.4s ease-out infinite;
+}
+@keyframes pulse{
+  0%  { transform:scale(1);    opacity:.75; }
+  70% { transform:scale(1.35); opacity:0;   }
+  100%{ transform:scale(1.35); opacity:0;   }
+}
+
+.fab:hover .fab-inner{ transform:scale(1.06); }
+.fab:active .fab-inner{ transform:scale(.97); }
+.fab:focus-visible .fab-inner{ box-shadow:0 0 0 5px #fff, 0 10px 28px rgba(0,0,0,.55); }
+
+/* =========================================================
+   Popup AIDE
+   ========================================================= */
+.modal{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:clamp(10px,3vw,32px);
+}
+.modal[hidden]{ display:none; }
+
+.modal-backdrop{
+  position:absolute;
+  inset:0;
+  background:rgba(5,6,10,.78);
+  -webkit-backdrop-filter:blur(6px);
+  backdrop-filter:blur(6px);
+  animation:fade .2s ease-out;
+}
+@keyframes fade{ from{opacity:0} to{opacity:1} }
+
+.modal-card{
+  position:relative;
+  width:min(860px,100%);
+  max-height:min(92vh,980px);
+  display:flex;
+  flex-direction:column;
+  background:#fff;
+  color:var(--encre);
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 40px 90px rgba(0,0,0,.65);
+  animation:rise .26s cubic-bezier(.22,1,.36,1);
+}
+@keyframes rise{
+  from{ opacity:0; transform:translateY(18px) scale(.98); }
+  to  { opacity:1; transform:none; }
+}
+
+.modal-close{
+  position:absolute;
+  top:12px; right:14px;
+  z-index:2;
+  width:38px; height:38px;
+  border:0;
+  border-radius:50%;
+  background:rgba(255,255,255,.18);
+  color:#fff;
+  font-size:26px;
+  line-height:1;
+  cursor:pointer;
+  transition:background .15s, transform .15s;
+}
+.modal-close:hover{ background:rgba(255,255,255,.34); transform:rotate(90deg); }
+
+/* --- en-tête du popup --- */
+.modal-head{
+  position:relative;
+  padding:30px 28px 34px;
+  color:#fff;
+  background:
+    radial-gradient(90% 140% at 100% 0%, rgba(255,209,0,.30) 0%, rgba(255,209,0,0) 55%),
+    linear-gradient(135deg,#1b1a63 0%,var(--bleu) 45%,var(--violet) 100%);
+}
+.modal-head::after{
+  content:"";
+  position:absolute; left:0; right:0; bottom:0;
+  height:5px;
+  background:linear-gradient(90deg,var(--jaune),var(--jaune-fonce) 60%,var(--violet));
+}
+.modal-eyebrow{
+  margin:0;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--jaune);
+}
+.modal-head h2{
+  margin:10px 0 8px;
+  font-size:clamp(23px,4.4vw,32px);
+  line-height:1.18;
+  font-weight:900;
+}
+.modal-sub{
+  margin:0;
+  font-size:14.5px;
+  opacity:.9;
+}
+
+/* --- corps défilant --- */
+.modal-body{
+  padding:26px 28px 8px;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  font-size:15px;
+  line-height:1.65;
+  color:#333757;
+}
+.modal-body h3{
+  margin:0 0 8px;
+  font-size:17px;
+  font-weight:800;
+  color:var(--bleu);
+}
+.modal-body p{ margin:0 0 12px; }
+
+/* bloc « pourquoi ce site » */
+.story{
+  position:relative;
+  background:linear-gradient(135deg,#fffaf0,#fff4d6);
+  border:1px solid #ffe9a8;
+  border-radius:14px;
+  padding:20px 22px 16px 60px;
+  margin-bottom:26px;
+}
+.story-icon{
+  position:absolute;
+  left:18px; top:19px;
+  font-size:24px;
+  line-height:1;
+}
+.story h3{ color:#8a5a00; }
+.story p{ margin:0; font-size:14.5px; }
+
+/* --- étapes --- */
+.steps{
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+.step{ margin-bottom:28px; }
+
+.step-head{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:10px;
+}
+.step-num{
+  flex:0 0 auto;
+  width:36px; height:36px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-weight:900;
+  font-size:17px;
+  color:#17181d;
+  background:linear-gradient(135deg,#ffe566,var(--jaune));
+  box-shadow:0 4px 12px rgba(240,165,0,.35);
+}
+.step-head h3{ margin:0; }
+
+.hl{
+  background:linear-gradient(transparent 58%, #ffe9a8 58%);
+  padding:0 2px;
+  margin-right:-1px;
+  color:var(--bleu);
+}
+
+.br-desk{ display:inline; }
+
+.callout{
+  background:#eef0ff;
+  border-left:4px solid var(--violet);
+  border-radius:0 10px 10px 0;
+  padding:12px 16px;
+  font-size:14px;
+  margin:0 0 14px !important;
+}
+.callout-ok{
+  background:#eaf7ee;
+  border-left-color:#1a7f37;
+}
+
+/* --- photos de la notice --- */
+.shot{
+  margin:0 0 6px;
+  border-radius:14px;
+  overflow:hidden;
+  border:1px solid #e4e7f2;
+  background:#f7f8fc;
+  box-shadow:0 8px 24px rgba(31,35,64,.10);
+}
+.shot a{
+  display:block;
+  line-height:0;
+}
+.shot img{
+  display:block;
+  width:100%;
+  height:auto;
+  transition:transform .3s ease;
+}
+.shot a:hover img{ transform:scale(1.015); }
+.shot figcaption{
+  padding:10px 14px;
+  font-size:12.5px;
+  color:var(--gris);
+  background:#fff;
+  border-top:1px solid #eceef5;
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 10px;
+  justify-content:space-between;
+  align-items:center;
+  line-height:1.5;
+}
+.zoom{
+  font-size:11px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  color:var(--violet);
+  white-space:nowrap;
+}
+
+/* bloc gratuit */
+.free{
+  background:linear-gradient(135deg,var(--bleu),var(--violet));
+  color:#fff;
+  border-radius:14px;
+  padding:20px 22px;
+  margin-bottom:18px;
+}
+.free h3{ color:var(--jaune); margin-bottom:6px; }
+.free p{ margin:0; font-size:14.5px; opacity:.95; }
+
+.modal-note{
+  font-size:12px !important;
+  color:var(--gris-clair);
+  text-align:center;
+  line-height:1.6;
+  padding-bottom:4px;
+}
+
+/* --- pied du popup --- */
+.modal-foot{
+  padding:16px 28px;
+  background:#f7f8fc;
+  border-top:1px solid #eceef5;
+  text-align:center;
+}
+.btn-primary{
+  border:0;
+  background:linear-gradient(135deg,var(--bleu),var(--violet));
+  color:#fff;
+  font-family:inherit;
+  font-weight:800;
+  font-size:15px;
+  padding:13px 28px;
+  border-radius:12px;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(41,39,137,.3);
+  transition:transform .12s, box-shadow .15s;
+}
+.btn-primary:hover{ transform:translateY(-1px); box-shadow:0 12px 26px rgba(41,39,137,.38); }
+.btn-primary:active{ transform:translateY(1px); }
+
+body.modal-open{ overflow:hidden; }
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+@media (max-width:560px){
+  .page{ padding:22px 14px 150px; }
+  .card-head{ padding:22px 20px 26px; }
+  .card-body{ padding:20px 18px 4px; }
+  .card-foot{ padding:14px 18px 18px; }
+
+  .fab{
+    width:92px;
+    height:92px;
+    right:14px;
+    bottom:calc(14px + env(safe-area-inset-bottom));
+  }
+  .fab-q{ font-size:18px; }
+  .fab-txt{ font-size:10px; }
+
+  .modal{ padding:0; }
+  .modal-card{
+    max-height:100dvh;
+    height:100dvh;
+    width:100%;
+    border-radius:0;
+  }
+  .modal-head{ padding:24px 20px 26px; }
+  .modal-body{ padding:20px 18px 8px; }
+  .br-desk{ display:none; }
+  .modal-foot{ padding:14px 18px calc(14px + env(safe-area-inset-bottom)); }
+  .story{ padding:18px 18px 14px 54px; }
+  .btn-primary{ width:100%; }
+}
+
+/* écrans très hauts : on laisse respirer la photo de fond */
+@media (min-width:900px) and (min-height:760px){
+  .page{ padding-top:min(10vh,80px); }
+}
+
+@media (prefers-reduced-motion:reduce){
+  *, *::before, *::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+  }
+}
+
+/* impression : on retire le fond et l'aide */
+@media print{
+  .bg,.bg-scrim,.fab,.modal{ display:none !important; }
+  body{ color:#000; background:#fff; }
+  .card{ box-shadow:none; border:1px solid #ccc; }
+}
