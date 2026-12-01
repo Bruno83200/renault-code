@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Code autoradio Renault — retrouvez votre code gratuitement</title>
+<meta name="description" content="Retrouvez gratuitement le code de sécurité de votre autoradio Renault à partir de son précode (1 lettre + 3 chiffres). Base de 23 400 codes, calcul 100 % local dans votre navigateur, aucune donnée envoyée.">
+<meta name="theme-color" content="#0b0c10">
+<meta name="color-scheme" content="dark">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Code autoradio Renault — gratuit">
+<meta property="og:description" content="Entrez le précode de votre autoradio Renault (ex. A583) et obtenez instantanément votre code à 4 chiffres. Gratuit, sans inscription.">
+<meta property="og:image" content="assets/img/fond_page.webp">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" as="image" href="assets/img/fond_page.webp">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ============ Fond plein écran ============ -->
+<div class="bg" aria-hidden="true"></div>
+<div class="bg-scrim" aria-hidden="true"></div>
+
+<!-- ============ Page ============ -->
+<main class="page">
+
+  <section class="card" aria-labelledby="titre">
+    <header class="card-head">
+      <p class="eyebrow">Renault · VDO · Update List · Cabasse</p>
+      <h1 id="titre">Trouver le code de son autoradio</h1>
+      <p class="sub">Base de 23&nbsp;400 codes — recherche 100&nbsp;% locale, aucune donnée envoyée.</p>
+    </header>
+
+    <div class="card-body">
+      <label class="lbl" for="pc">
+        Numéro SECURITY / précode <span class="lbl-hint">(1 lettre + 3 chiffres, ex. <b>A583</b>)</span>
+      </label>
+
+      <input id="pc" type="text" maxlength="4" autocomplete="off" autocapitalize="characters"
+             spellcheck="false" placeholder="A123" aria-describedby="msg"
+             enterkeyhint="search">
+
+      <p id="msg" class="msg" role="status" aria-live="polite">&nbsp;</p>
+
+      <div id="res" class="result" hidden>
+        <p class="result-title">Votre code</p>
+        <p id="code" class="result-code"></p>
+        <p id="prec" class="result-prec"></p>
+        <button type="button" id="copier" class="btn-copy">Copier le code</button>
+      </div>
+
+      <div class="faq">
+        <details>
+          <summary>Comment saisir le code dans l'autoradio&nbsp;?</summary>
+          <p><b>Avec la commande au volant&nbsp;:</b> tournez la molette pour afficher chaque chiffre, appuyez sur «&nbsp;¬&nbsp;» pour le valider, puis maintenez «&nbsp;¬&nbsp;» jusqu'au bip.</p>
+          <p><b>Sans commande au volant&nbsp;:</b> les touches <b>1</b>, <b>2</b>, <b>3</b> et <b>4</b> incrémentent les quatre chiffres, puis maintenez la touche <b>6</b> (ou <b>5</b> selon le modèle) jusqu'au déverrouillage.</p>
+          <p class="warn">Attention&nbsp;: après 3 saisies erronées, l'autoradio se bloque temporairement (le délai d'attente double à chaque nouvel échec). Vérifiez bien le code avant de le saisir.</p>
+        </details>
+        <details>
+          <summary>Où trouver le précode&nbsp;?</summary>
+          <p>Maintenez les touches <b>1&nbsp;+&nbsp;6</b> enfoncées quelques secondes&nbsp;: sur certains modèles le précode s'affiche à l'écran.</p>
+          <p>Sinon, il figure sur l'étiquette collée sur le boîtier (champ <b>SECURITY</b> / <b>Precode</b>, ou en fin de code-barres), sous la forme d'une lettre suivie de trois chiffres. À ne pas confondre avec le long numéro de série.</p>
+          <p><button type="button" class="link-like" data-open-aide>Voir la notice illustrée →</button></p>
+        </details>
+      </div>
+    </div>
+
+    <footer class="card-foot">
+      <p>Les précodes commençant par <b>A0</b> ne sont pas pris en charge (non calculables).<br>
+      Code calculé à partir du précode — vérifiez toujours le précode relevé sur l'appareil.</p>
+    </footer>
+  </section>
+
+  <p class="legal">
+    Site indépendant et gratuit, sans aucun lien avec Renault&nbsp;SAS. Marques citées à titre d'information.<br>
+    Base de données&nbsp;: <a href="assets/data/codes_autoradio_renault.csv" download>CSV</a> ·
+    <a href="assets/data/codes_autoradio_renault.xlsx" download>XLSX</a>
+  </p>
+</main>
+
+<!-- ============ Bouton rond AIDE ============ -->
+<button type="button" id="btn-aide" class="fab" aria-haspopup="dialog" aria-expanded="false"
+        aria-controls="aide" title="Ouvrir la notice d'aide">
+  <span class="fab-ring" aria-hidden="true"></span>
+  <span class="fab-inner">
+    <span class="fab-q" aria-hidden="true">?</span>
+    <span class="fab-txt">Ouvrez<br>aide</span>
+  </span>
+</button>
+
+<!-- ============ Popup AIDE ============ -->
+<div id="aide" class="modal" role="dialog" aria-modal="true" aria-labelledby="aide-titre" hidden>
+  <div class="modal-backdrop" data-close-aide></div>
+
+  <div class="modal-card" role="document">
+    <button type="button" class="modal-close" data-close-aide aria-label="Fermer la notice">&times;</button>
+
+    <header class="modal-head">
+      <p class="modal-eyebrow">Notice d'utilisation</p>
+      <h2 id="aide-titre">Retrouvez le code de votre autoradio<br class="br-desk">en&nbsp;2&nbsp;étapes</h2>
+      <p class="modal-sub">Gratuit, immédiat, sans inscription et sans envoi de données.</p>
+    </header>
+
+    <div class="modal-body">
+
+      <section class="story">
+        <span class="story-icon" aria-hidden="true">💡</span>
+        <h3>Pourquoi ce site&nbsp;?</h3>
+        <p>
+          Après un simple remplacement de batterie, mon autoradio s'est verrouillé et m'a réclamé
+          son code de sécurité. Impossible de le retrouver&nbsp;: mon poste avait été changé à la suite
+          d'une panne, et l'identifiant affiché sur <b>MyRenault</b> n'était donc plus celui de
+          l'appareil réellement installé dans la voiture. J'ai dû démonter l'autoradio pour lire
+          directement son étiquette d'identification… et c'est de cette galère qu'est né cet outil.
+        </p>
+      </section>
+
+      <ol class="steps">
+
+        <li class="step">
+          <div class="step-head">
+            <span class="step-num">1</span>
+            <h3>Relevez le précode sur l'étiquette</h3>
+          </div>
+          <p>
+            Sur l'étiquette collée sur le boîtier de l'autoradio, repérez une <b>lettre majuscule
+            (le plus souvent un&nbsp;A) suivie de trois chiffres</b> — par exemple
+            <b class="hl">A583</b>. C'est le <b>précode</b> de votre appareil, parfois appelé
+            «&nbsp;numéro SECURITY&nbsp;».
+          </p>
+          <p class="callout">
+            <b>Son emplacement varie d'un modèle à l'autre&nbsp;:</b> il n'est pas forcément situé
+            au même endroit que sur la photo ci-dessous. Examinez toute l'étiquette — il se trouve
+            souvent collé à la fin d'un code-barres.
+          </p>
+          <figure class="shot">
+            <a href="assets/img/01.webp" target="_blank" rel="noopener">
+              <img src="assets/img/01.webp" width="1200" height="900" loading="lazy" decoding="async"
+                   alt="Étiquette d'identification d'un autoradio Renault : le précode A583 est surligné à la fin du code-barres.">
+            </a>
+            <figcaption>
+              <span>Exemple&nbsp;: ici le précode <b>A583</b> apparaît en fin de code-barres.</span>
+              <span class="zoom">Cliquez pour agrandir</span>
+            </figcaption>
+          </figure>
+        </li>
+
+        <li class="step">
+          <div class="step-head">
+            <span class="step-num">2</span>
+            <h3>Saisissez-le sur cette page</h3>
+          </div>
+          <p>
+            Recopiez ce précode dans le champ de saisie de la page&nbsp;: votre <b>code à 4&nbsp;chiffres
+            s'affiche automatiquement</b> dans l'encadré juste en dessous, sans rien valider.
+            Le calcul est effectué directement dans votre navigateur&nbsp;: <b>aucune donnée
+            n'est envoyée</b> sur Internet.
+          </p>
+          <figure class="shot">
+            <a href="assets/img/02.webp" target="_blank" rel="noopener">
+              <img src="assets/img/02.webp" width="573" height="693" loading="lazy" decoding="async"
+                   alt="Capture de l'outil : le précode A356 est saisi et le code 0131 s'affiche en rouge dans l'encadré en dessous.">
+            </a>
+            <figcaption>
+              <span>Le précode saisi, le code apparaît aussitôt en dessous.</span>
+              <span class="zoom">Cliquez pour agrandir</span>
+            </figcaption>
+          </figure>
+          <p class="callout callout-ok">
+            Il ne reste plus qu'à saisir ce code sur l'autoradio. La marche à suivre est détaillée
+            sur la page, dans «&nbsp;<b>Comment saisir le code dans l'autoradio&nbsp;?</b>&nbsp;».
+          </p>
+        </li>
+
+      </ol>
+
+      <section class="free">
+        <h3>100&nbsp;% gratuit</h3>
+        <p>
+          De nombreux sites font payer ce service. C'est précisément pour cette raison que
+          celui-ci est, et restera, <b>entièrement gratuit</b>. Alors profitez-en — et
+          n'hésitez pas à le partager&nbsp;!
+        </p>
+      </section>
+
+      <p class="modal-note">
+        Les précodes commençant par <b>A0</b> ne sont pas pris en charge&nbsp;: ils ne sont pas
+        calculables par l'algorithme. Site indépendant, sans lien avec Renault&nbsp;SAS.
+      </p>
+    </div>
+
+    <footer class="modal-foot">
+      <button type="button" class="btn-primary" data-close-aide>J'ai compris, rechercher mon code</button>
+    </footer>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
